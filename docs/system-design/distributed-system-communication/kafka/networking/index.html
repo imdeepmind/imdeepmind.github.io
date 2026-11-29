@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-system-design/distributed-system-communication/kafka/networking" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Networking and Cluster Coordination | imdeepmind</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://imdeepmind.com/img/logo.png"><meta data-rh="true" name="twitter:image" content="https://imdeepmind.com/img/logo.png"><meta data-rh="true" property="og:url" content="https://imdeepmind.com/docs/system-design/distributed-system-communication/kafka/networking/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Networking and Cluster Coordination | imdeepmind"><meta data-rh="true" name="description" content="Kafka is fundamentally a distributed system. A Kafka cluster may consist of multiple brokers running across multiple machines, racks, availability zones, or even data centers. For such a distributed system to work correctly, Kafka must solve two major problems:"><meta data-rh="true" property="og:description" content="Kafka is fundamentally a distributed system. A Kafka cluster may consist of multiple brokers running across multiple machines, racks, availability zones, or even data centers. For such a distributed system to work correctly, Kafka must solve two major problems:"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://imdeepmind.com/docs/system-design/distributed-system-communication/kafka/networking/"><link data-rh="true" rel="alternate" href="https://imdeepmind.com/docs/system-design/distributed-system-communication/kafka/networking/" hreflang="en"><link data-rh="true" rel="alternate" href="https://imdeepmind.com/docs/system-design/distributed-system-communication/kafka/networking/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Networking and Cluster Coordination","item":"https://imdeepmind.com/docs/system-design/distributed-system-communication/kafka/networking"}]}</script><link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="imdeepmind RSS Feed">
+<link rel="alternate" type="application/atom+xml" href="/blog/atom.xml" title="imdeepmind Atom Feed">
+
+<link rel="preconnect" href="https://www.google-analytics.com">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K8QYYPXTLR"></script>
+<script>function gtag(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],gtag("js",new Date),gtag("config","G-K8QYYPXTLR",{anonymize_ip:!0})</script>
+
+
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css" integrity="sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM" crossorigin="anonymous"><link rel="stylesheet" href="/assets/css/styles.b23a5360.css">
+<script src="/assets/js/runtime~main.1f911663.js" defer="defer"></script>
+<script src="/assets/js/main.e35c5cb2.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/"><div class="navbar__logo"><img src="/img/logo.png" alt="imdeepmind logo" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/img/logo.png" alt="imdeepmind logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">abhishek chatterjee</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/docs/intro/">Notes</a><a class="navbar__item navbar__link" href="/blog/">Blogs</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://rocketapi.net" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Rocket<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><a href="https://gallery.imdeepmind.com" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Gallery<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><a href="https://linkedin.com/in/imdeepmind" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">LinkedIn<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><a href="https://github.com/imdeepmind" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search searchBarContainer_NW3z" dir="ltr"><input placeholder="Search" aria-label="Search" class="navbar__search-input" value=""><div class="loadingRing_RJI3 searchBarLoadingRing_YnHq"><div></div><div></div><div></div><div></div></div></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/docs/intro/"><span class="linkLabel_WmDU">Introduction</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/programming/introduction/"><span class="categoryLinkLabel_W154">Programming</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/frameworks-libraries/introduction/"><span class="categoryLinkLabel_W154">Framework and Libraries</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/data-structure-and-algorithms/introduction/"><span class="categoryLinkLabel_W154">Data Structure and Algorithms</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/operating-systems/introduction/"><span class="categoryLinkLabel_W154">Operating Systems</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/networking/introduction/"><span class="categoryLinkLabel_W154">Networking</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/databases/introduction/"><span class="categoryLinkLabel_W154">Databases</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/containers/introduction/"><span class="categoryLinkLabel_W154">Containers</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/docs/system-design/introduction/"><span class="categoryLinkLabel_W154">System Design</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/system-design/introduction/"><span class="linkLabel_WmDU">Introduction</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/docs/system-design/fundamental-concepts/high-and-low-level-design/"><span class="categoryLinkLabel_W154">Fundamental Concepts</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" tabindex="0" href="/docs/system-design/distributed-system-communication/mq-vs-ms/"><span class="categoryLinkLabel_W154">Communication in Distributed Systems</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/system-design/distributed-system-communication/mq-vs-ms/"><span class="linkLabel_WmDU">Message Queues and Message Streams</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-3 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" tabindex="0" href="/docs/system-design/distributed-system-communication/kafka/introduction/"><span class="categoryLinkLabel_W154">Kafka</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-4 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/system-design/distributed-system-communication/kafka/introduction/"><span class="linkLabel_WmDU">Introduction</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-4 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/system-design/distributed-system-communication/kafka/kafka-architecture/"><span class="linkLabel_WmDU">Architecture</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-4 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/system-design/distributed-system-communication/kafka/producer-consumer/"><span class="linkLabel_WmDU">Producers and Consumers</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-4 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/system-design/distributed-system-communication/kafka/replication/"><span class="linkLabel_WmDU">Replication and Fault Tolerance</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-4 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/system-design/distributed-system-communication/kafka/storage-internals/"><span class="linkLabel_WmDU">Storage Internals</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-4 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/docs/system-design/distributed-system-communication/kafka/networking/"><span class="linkLabel_WmDU">Networking and Cluster Coordination</span></a></li></ul></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/system-design/distributed-system-communication/sqs/"><span class="linkLabel_WmDU">SQS</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/system-design/distributed-system-communication/sns/"><span class="linkLabel_WmDU">SNS</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/system-design/distributed-system-communication/rabbit-mq/"><span class="linkLabel_WmDU">RabbitMQ</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/docs/system-design/containers/introduction/"><span class="categoryLinkLabel_W154">Containers</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/docs/system-design/kubernetes/introduction/"><span class="categoryLinkLabel_W154">Kubernetes</span></a></div></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/version-control/introduction/"><span class="categoryLinkLabel_W154">Version Control</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/cloud/aws/aurora/"><span class="categoryLinkLabel_W154">Cloud</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/design-patterns/introduction/"><span class="categoryLinkLabel_W154">Design Patterns</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/ml/introduction/"><span class="categoryLinkLabel_W154">Machine Learning</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/other/regex/"><span class="categoryLinkLabel_W154">Other</span></a></div></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">System Design</span></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Communication in Distributed Systems</span></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Kafka</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Networking and Cluster Coordination</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Networking and Cluster Coordination</h1></header>
+<p>Kafka is fundamentally a distributed system. A Kafka cluster may consist of multiple brokers running across multiple machines, racks, availability zones, or even data centers. For such a distributed system to work correctly, Kafka must solve two major problems:</p>
+<ol>
+<li class="">
+<p><strong>Networking</strong></p>
+<ul>
+<li class="">How do producers, consumers, and brokers communicate?</li>
+<li class="">How does data move across the cluster?</li>
+<li class="">How do brokers discover each other?</li>
+<li class="">How are connections maintained efficiently?</li>
+</ul>
+</li>
+<li class="">
+<p><strong>Cluster Coordination</strong></p>
+<ul>
+<li class="">Who is responsible for managing cluster metadata?</li>
+<li class="">How are leaders elected?</li>
+<li class="">How do brokers agree on the current cluster state?</li>
+<li class="">How are failures detected and handled?</li>
+</ul>
+</li>
+</ol>
+<p>Without these mechanisms, Kafka would simply be a collection of independent servers rather than a fault-tolerant distributed messaging platform.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="kafka-networking">Kafka Networking<a href="#kafka-networking" class="hash-link" aria-label="Direct link to Kafka Networking" title="Direct link to Kafka Networking" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-networking-matters">Why Networking Matters<a href="#why-networking-matters" class="hash-link" aria-label="Direct link to Why Networking Matters" title="Direct link to Why Networking Matters" translate="no">​</a></h3>
+<p>Every Kafka operation involves network communication.</p>
+<p>Examples:</p>
+<ul>
+<li class="">Producer sending messages to a broker</li>
+<li class="">Consumer fetching records</li>
+<li class="">Broker replicating data to followers</li>
+<li class="">Controller managing metadata</li>
+<li class="">Clients requesting cluster information</li>
+</ul>
+<p>A single message may traverse multiple network paths before it is finally stored and consumed.</p>
+<div style="text-align:center"></div>
+<p>The producer communicates with the leader broker.</p>
+<p>The leader then replicates data to follower brokers.</p>
+<p>Consumers fetch records from the leader.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="kafka-network-architecture">Kafka Network Architecture<a href="#kafka-network-architecture" class="hash-link" aria-label="Direct link to Kafka Network Architecture" title="Direct link to Kafka Network Architecture" translate="no">​</a></h3>
+<p>Kafka follows a client-server architecture.</p>
+<div style="text-align:center"></div>
+<p>Each broker is both:</p>
+<ul>
+<li class="">A server for producers and consumers</li>
+<li class="">A client when communicating with other brokers</li>
+</ul>
+<p>This peer-to-peer communication between brokers is essential for replication and cluster coordination.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="kafka-network-components">Kafka Network Components<a href="#kafka-network-components" class="hash-link" aria-label="Direct link to Kafka Network Components" title="Direct link to Kafka Network Components" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="producers">Producers<a href="#producers" class="hash-link" aria-label="Direct link to Producers" title="Direct link to Producers" translate="no">​</a></h4>
+<p>Producers establish TCP connections with brokers.</p>
+<p>Their responsibilities include:</p>
+<ul>
+<li class="">Fetching metadata</li>
+<li class="">Determining partition leaders</li>
+<li class="">Sending records</li>
+<li class="">Retrying failed requests</li>
+</ul>
+<div style="text-align:center"></div>
+<p>The producer never broadcasts messages to all brokers.</p>
+<p>It sends data directly to the leader of the target partition.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="consumers">Consumers<a href="#consumers" class="hash-link" aria-label="Direct link to Consumers" title="Direct link to Consumers" translate="no">​</a></h4>
+<p>Consumers also communicate directly with partition leaders.</p>
+<div style="text-align:center"></div>
+<p>Consumers periodically:</p>
+<ul>
+<li class="">Fetch data</li>
+<li class="">Commit offsets</li>
+<li class="">Request metadata</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="brokers">Brokers<a href="#brokers" class="hash-link" aria-label="Direct link to Brokers" title="Direct link to Brokers" translate="no">​</a></h4>
+<p>Brokers communicate with:</p>
+<ul>
+<li class="">Producers</li>
+<li class="">Consumers</li>
+<li class="">Other brokers</li>
+<li class="">Controller</li>
+</ul>
+<div style="text-align:center"></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="kafka-uses-tcp">Kafka Uses TCP<a href="#kafka-uses-tcp" class="hash-link" aria-label="Direct link to Kafka Uses TCP" title="Direct link to Kafka Uses TCP" translate="no">​</a></h3>
+<p>Kafka uses TCP rather than UDP.</p>
+<p>Reasons:</p>
+<ul>
+<li class="">Reliable delivery</li>
+<li class="">Ordered packets</li>
+<li class="">Congestion control</li>
+<li class="">Error detection</li>
+</ul>
+<p>Kafka depends heavily on TCP guarantees because message ordering is critical.</p>
+<div style="text-align:center"></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="kafka-binary-protocol">Kafka Binary Protocol<a href="#kafka-binary-protocol" class="hash-link" aria-label="Direct link to Kafka Binary Protocol" title="Direct link to Kafka Binary Protocol" translate="no">​</a></h3>
+<p>Kafka does not use:</p>
+<ul>
+<li class="">HTTP</li>
+<li class="">REST</li>
+<li class="">SOAP</li>
+</ul>
+<p>Internally, Kafka uses a custom binary protocol.</p>
+<p>Advantages:</p>
+<ul>
+<li class="">Smaller payload size</li>
+<li class="">Faster serialization</li>
+<li class="">Lower CPU overhead</li>
+<li class="">Higher throughput</li>
+</ul>
+<p>Every request contains:</p>
+<ul>
+<li class="">API key</li>
+<li class="">API version</li>
+<li class="">Correlation ID</li>
+<li class="">Client ID</li>
+<li class="">Request body</li>
+</ul>
+<div style="text-align:center"></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="metadata-discovery">Metadata Discovery<a href="#metadata-discovery" class="hash-link" aria-label="Direct link to Metadata Discovery" title="Direct link to Metadata Discovery" translate="no">​</a></h3>
+<p>One of the first things every client does is fetch metadata.</p>
+<p>The client only needs the address of one broker.</p>
+<div style="text-align:center"></div>
+<p>Returned metadata includes:</p>
+<ul>
+<li class="">Brokers</li>
+<li class="">Topics</li>
+<li class="">Partitions</li>
+<li class="">Leaders</li>
+<li class="">Replicas</li>
+</ul>
+<p>Example:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">Topic: Orders</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">Partition 0 -&gt; Broker 2</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">Partition 1 -&gt; Broker 1</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">Partition 2 -&gt; Broker 3</span><br></div></code></pre></div></div>
+<p>After receiving metadata, the producer can communicate directly with the correct broker.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="connection-management">Connection Management<a href="#connection-management" class="hash-link" aria-label="Direct link to Connection Management" title="Direct link to Connection Management" translate="no">​</a></h3>
+<p>Creating TCP connections is expensive.</p>
+<p>Kafka therefore keeps connections open.</p>
+<div style="text-align:center"></div>
+<p>Benefits:</p>
+<ul>
+<li class="">Reduced latency</li>
+<li class="">Lower CPU cost</li>
+<li class="">Better throughput</li>
+</ul>
+<p>Kafka clients maintain connection pools and reuse existing connections whenever possible.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="network-threads">Network Threads<a href="#network-threads" class="hash-link" aria-label="Direct link to Network Threads" title="Direct link to Network Threads" translate="no">​</a></h3>
+<p>Every broker contains network threads.</p>
+<p>Their job is to:</p>
+<ul>
+<li class="">Accept connections</li>
+<li class="">Read requests</li>
+<li class="">Write responses</li>
+</ul>
+<div style="text-align:center"></div>
+<p>The broker separates:</p>
+<ul>
+<li class="">Network handling</li>
+<li class="">Request processing</li>
+</ul>
+<p>This prevents slow processing from blocking incoming connections.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="request-processing-pipeline">Request Processing Pipeline<a href="#request-processing-pipeline" class="hash-link" aria-label="Direct link to Request Processing Pipeline" title="Direct link to Request Processing Pipeline" translate="no">​</a></h3>
+<p>When a producer sends data:</p>
+<div style="text-align:center"></div>
+<p>Steps:</p>
+<ol>
+<li class="">Network thread receives request.</li>
+<li class="">Request enters queue.</li>
+<li class="">I/O thread processes it.</li>
+<li class="">Data written to log.</li>
+<li class="">Response sent back.</li>
+</ol>
+<p>This architecture allows Kafka to process massive request volumes.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="replication-traffic">Replication Traffic<a href="#replication-traffic" class="hash-link" aria-label="Direct link to Replication Traffic" title="Direct link to Replication Traffic" translate="no">​</a></h3>
+<p>Replication also consumes network bandwidth.</p>
+<div style="text-align:center"></div>
+<p>Follower brokers continuously fetch data from the leader.</p>
+<p>This means Kafka networking is not only client traffic.</p>
+<p>Broker-to-broker traffic can be extremely large.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="rack-awareness">Rack Awareness<a href="#rack-awareness" class="hash-link" aria-label="Direct link to Rack Awareness" title="Direct link to Rack Awareness" translate="no">​</a></h3>
+<p>Large deployments often span multiple racks.</p>
+<div style="text-align:center"></div>
+<p>Kafka can place replicas across racks.</p>
+<p>Benefits:</p>
+<ul>
+<li class="">Improved fault tolerance</li>
+<li class="">Better availability</li>
+<li class="">Reduced risk of rack-level failures</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="inter-broker-communication">Inter-Broker Communication<a href="#inter-broker-communication" class="hash-link" aria-label="Direct link to Inter-Broker Communication" title="Direct link to Inter-Broker Communication" translate="no">​</a></h3>
+<p>Brokers communicate constantly.</p>
+<p>Common reasons:</p>
+<ul>
+<li class="">Replication</li>
+<li class="">Metadata updates</li>
+<li class="">Leader elections</li>
+<li class="">Heartbeats</li>
+</ul>
+<div style="text-align:center"></div>
+<p>Without inter-broker networking, replication would not exist.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="network-failures">Network Failures<a href="#network-failures" class="hash-link" aria-label="Direct link to Network Failures" title="Direct link to Network Failures" translate="no">​</a></h3>
+<p>Kafka must tolerate:</p>
+<ul>
+<li class="">Packet loss</li>
+<li class="">High latency</li>
+<li class="">Broker crashes</li>
+<li class="">Network partitions</li>
+</ul>
+<p>Example:</p>
+<div style="text-align:center"></div>
+<p>Kafka uses:</p>
+<ul>
+<li class="">Timeouts</li>
+<li class="">Retries</li>
+<li class="">Leader election</li>
+<li class="">Replication</li>
+</ul>
+<p>to maintain availability during failures.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="kafka-cluster-coordination">Kafka Cluster Coordination<a href="#kafka-cluster-coordination" class="hash-link" aria-label="Direct link to Kafka Cluster Coordination" title="Direct link to Kafka Cluster Coordination" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-is-cluster-coordination">What is Cluster Coordination?<a href="#what-is-cluster-coordination" class="hash-link" aria-label="Direct link to What is Cluster Coordination?" title="Direct link to What is Cluster Coordination?" translate="no">​</a></h3>
+<p>A distributed system needs agreement.</p>
+<p>Questions Kafka must answer:</p>
+<ul>
+<li class="">Which brokers are alive?</li>
+<li class="">Which broker is controller?</li>
+<li class="">Which replica is leader?</li>
+<li class="">Which replicas are in-sync?</li>
+<li class="">What topics exist?</li>
+</ul>
+<p>Cluster coordination is the mechanism that maintains this shared state.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="cluster-metadata">Cluster Metadata<a href="#cluster-metadata" class="hash-link" aria-label="Direct link to Cluster Metadata" title="Direct link to Cluster Metadata" translate="no">​</a></h3>
+<p>Metadata is information about the cluster.</p>
+<div style="text-align:center"></div>
+<p>Every broker must agree on this information.</p>
+<p>Otherwise the cluster becomes inconsistent.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="controller">Controller<a href="#controller" class="hash-link" aria-label="Direct link to Controller" title="Direct link to Controller" translate="no">​</a></h3>
+<p>Kafka elects one broker as the Controller.</p>
+<div style="text-align:center"></div>
+<p>The Controller is responsible for:</p>
+<ul>
+<li class="">Broker registration</li>
+<li class="">Broker failure handling</li>
+<li class="">Leader election</li>
+<li class="">Metadata updates</li>
+<li class="">Partition reassignment</li>
+</ul>
+<p>Only one active controller exists at a time.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="zookeeper-era">ZooKeeper Era<a href="#zookeeper-era" class="hash-link" aria-label="Direct link to ZooKeeper Era" title="Direct link to ZooKeeper Era" translate="no">​</a></h3>
+<p>Historically Kafka used ZooKeeper.</p>
+<div style="text-align:center"></div>
+<p>ZooKeeper stored:</p>
+<ul>
+<li class="">Metadata</li>
+<li class="">Controller information</li>
+<li class="">Broker registrations</li>
+</ul>
+<p>Problems:</p>
+<ul>
+<li class="">Operational complexity</li>
+<li class="">Additional cluster</li>
+<li class="">Scalability limitations</li>
+</ul>
+<p>Because of these issues Kafka moved toward KRaft.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="kraft-architecture">KRaft Architecture<a href="#kraft-architecture" class="hash-link" aria-label="Direct link to KRaft Architecture" title="Direct link to KRaft Architecture" translate="no">​</a></h3>
+<p>Modern Kafka uses KRaft (Kafka Raft).</p>
+<p>ZooKeeper is no longer required.</p>
+<div style="text-align:center"></div>
+<p>Metadata is stored inside Kafka itself.</p>
+<p>Benefits:</p>
+<ul>
+<li class="">Simpler deployment</li>
+<li class="">Better scalability</li>
+<li class="">Faster failover</li>
+<li class="">Fewer moving parts</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="metadata-log">Metadata Log<a href="#metadata-log" class="hash-link" aria-label="Direct link to Metadata Log" title="Direct link to Metadata Log" translate="no">​</a></h3>
+<p>KRaft stores metadata in a replicated log.</p>
+<p>Think of it as a special Kafka log dedicated to cluster metadata.</p>
+<div style="text-align:center"></div>
+<p>Examples of metadata records:</p>
+<ul>
+<li class="">Topic creation</li>
+<li class="">Topic deletion</li>
+<li class="">Broker registration</li>
+<li class="">Configuration changes</li>
+<li class="">Partition leader changes</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="raft-consensus">Raft Consensus<a href="#raft-consensus" class="hash-link" aria-label="Direct link to Raft Consensus" title="Direct link to Raft Consensus" translate="no">​</a></h3>
+<p>KRaft uses the Raft consensus algorithm.</p>
+<p>Goal:</p>
+<p>All controllers agree on metadata state.</p>
+<div style="text-align:center"></div>
+<p>Only the leader can commit metadata changes.</p>
+<p>Followers replicate the metadata log.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="controller-quorum">Controller Quorum<a href="#controller-quorum" class="hash-link" aria-label="Direct link to Controller Quorum" title="Direct link to Controller Quorum" translate="no">​</a></h3>
+<p>KRaft controllers form a quorum.</p>
+<p>Example:</p>
+<div style="text-align:center"></div>
+<p>With three controllers:</p>
+<ul>
+<li class="">Majority = 2</li>
+</ul>
+<p>As long as two controllers remain available, the cluster continues functioning.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="leader-election">Leader Election<a href="#leader-election" class="hash-link" aria-label="Direct link to Leader Election" title="Direct link to Leader Election" translate="no">​</a></h3>
+<p>Every partition has one leader.</p>
+<div style="text-align:center"></div>
+<p>Producers and consumers interact with the leader only.</p>
+<p>If the leader fails:</p>
+<div style="text-align:center"></div>
+<p>The controller promotes an eligible follower.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="in-sync-replicas-isr">In-Sync Replicas (ISR)<a href="#in-sync-replicas-isr" class="hash-link" aria-label="Direct link to In-Sync Replicas (ISR)" title="Direct link to In-Sync Replicas (ISR)" translate="no">​</a></h3>
+<p>Not all replicas are equal.</p>
+<p>Kafka tracks replicas that are fully caught up.</p>
+<p>These replicas form the ISR.</p>
+<div style="text-align:center"></div>
+<p>Only ISR members are considered safe candidates for leader election.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="broker-registration">Broker Registration<a href="#broker-registration" class="hash-link" aria-label="Direct link to Broker Registration" title="Direct link to Broker Registration" translate="no">​</a></h3>
+<p>When a broker starts:</p>
+<div style="text-align:center"></div>
+<p>The controller updates metadata.</p>
+<p>Other brokers learn about the new broker through metadata propagation.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="failure-detection">Failure Detection<a href="#failure-detection" class="hash-link" aria-label="Direct link to Failure Detection" title="Direct link to Failure Detection" translate="no">​</a></h3>
+<p>Controllers monitor brokers through heartbeats.</p>
+<div style="text-align:center"></div>
+<p>If heartbeats stop:</p>
+<div style="text-align:center"></div>
+<p>The controller marks the broker as failed.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="broker-failure-recovery">Broker Failure Recovery<a href="#broker-failure-recovery" class="hash-link" aria-label="Direct link to Broker Failure Recovery" title="Direct link to Broker Failure Recovery" translate="no">​</a></h3>
+<p>Suppose Broker 2 fails.</p>
+<div style="text-align:center"></div>
+<p>The controller performs:</p>
+<ol>
+<li class="">Failure detection</li>
+<li class="">Leader election</li>
+<li class="">Metadata update</li>
+<li class="">Cluster notification</li>
+</ol>
+<div style="text-align:center"></div>
+<p>This process is automatic.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="end-to-end-example">End-to-End Example<a href="#end-to-end-example" class="hash-link" aria-label="Direct link to End-to-End Example" title="Direct link to End-to-End Example" translate="no">​</a></h3>
+<p>Consider a topic with replication factor 3.</p>
+<div style="text-align:center"></div>
+<p>Normal operation:</p>
+<ol>
+<li class="">Producer sends records to B1.</li>
+<li class="">B1 writes data locally.</li>
+<li class="">B1 replicates data to B2 and B3.</li>
+<li class="">Replicas acknowledge.</li>
+<li class="">Producer receives acknowledgement.</li>
+</ol>
+<p>If B1 crashes:</p>
+<div style="text-align:center"></div>
+<p>Controller actions:</p>
+<ol>
+<li class="">Detect failure.</li>
+<li class="">Elect B2.</li>
+<li class="">Update metadata.</li>
+<li class="">Notify clients.</li>
+<li class="">Producers reconnect to B2.</li>
+</ol>
+<p>The application continues running with minimal disruption.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/imdeepmind/imdeepmind.github.io/blob/main/docs/system-design/distributed-system-communication/kafka/networking.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"><span class="theme-last-updated">Last updated<!-- --> on <b><time datetime="2026-07-31T18:03:09.000Z" itemprop="dateModified">Jul 31, 2026</time></b> by <b>Abhishek Chatterjee</b></span></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/system-design/distributed-system-communication/kafka/storage-internals/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Storage Internals</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/system-design/distributed-system-communication/sqs/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">SQS</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#kafka-networking" class="table-of-contents__link toc-highlight">Kafka Networking</a><ul><li><a href="#why-networking-matters" class="table-of-contents__link toc-highlight">Why Networking Matters</a></li><li><a href="#kafka-network-architecture" class="table-of-contents__link toc-highlight">Kafka Network Architecture</a></li><li><a href="#kafka-network-components" class="table-of-contents__link toc-highlight">Kafka Network Components</a></li><li><a href="#kafka-uses-tcp" class="table-of-contents__link toc-highlight">Kafka Uses TCP</a></li><li><a href="#kafka-binary-protocol" class="table-of-contents__link toc-highlight">Kafka Binary Protocol</a></li><li><a href="#metadata-discovery" class="table-of-contents__link toc-highlight">Metadata Discovery</a></li><li><a href="#connection-management" class="table-of-contents__link toc-highlight">Connection Management</a></li><li><a href="#network-threads" class="table-of-contents__link toc-highlight">Network Threads</a></li><li><a href="#request-processing-pipeline" class="table-of-contents__link toc-highlight">Request Processing Pipeline</a></li><li><a href="#replication-traffic" class="table-of-contents__link toc-highlight">Replication Traffic</a></li><li><a href="#rack-awareness" class="table-of-contents__link toc-highlight">Rack Awareness</a></li><li><a href="#inter-broker-communication" class="table-of-contents__link toc-highlight">Inter-Broker Communication</a></li><li><a href="#network-failures" class="table-of-contents__link toc-highlight">Network Failures</a></li></ul></li><li><a href="#kafka-cluster-coordination" class="table-of-contents__link toc-highlight">Kafka Cluster Coordination</a><ul><li><a href="#what-is-cluster-coordination" class="table-of-contents__link toc-highlight">What is Cluster Coordination?</a></li><li><a href="#cluster-metadata" class="table-of-contents__link toc-highlight">Cluster Metadata</a></li><li><a href="#controller" class="table-of-contents__link toc-highlight">Controller</a></li><li><a href="#zookeeper-era" class="table-of-contents__link toc-highlight">ZooKeeper Era</a></li><li><a href="#kraft-architecture" class="table-of-contents__link toc-highlight">KRaft Architecture</a></li><li><a href="#metadata-log" class="table-of-contents__link toc-highlight">Metadata Log</a></li><li><a href="#raft-consensus" class="table-of-contents__link toc-highlight">Raft Consensus</a></li><li><a href="#controller-quorum" class="table-of-contents__link toc-highlight">Controller Quorum</a></li><li><a href="#leader-election" class="table-of-contents__link toc-highlight">Leader Election</a></li><li><a href="#in-sync-replicas-isr" class="table-of-contents__link toc-highlight">In-Sync Replicas (ISR)</a></li><li><a href="#broker-registration" class="table-of-contents__link toc-highlight">Broker Registration</a></li><li><a href="#failure-detection" class="table-of-contents__link toc-highlight">Failure Detection</a></li><li><a href="#broker-failure-recovery" class="table-of-contents__link toc-highlight">Broker Failure Recovery</a></li><li><a href="#end-to-end-example" class="table-of-contents__link toc-highlight">End-to-End Example</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Docs</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/docs/intro/">Notes</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Community</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://profile.fyi/imdeepmind" target="_blank" rel="noopener noreferrer" class="footer__link-item">Profile.fyi<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/imdeepmind" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://linkedin.com/in/imdeepmind" target="_blank" rel="noopener noreferrer" class="footer__link-item">LinkedIn<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://blog.rocketapi.net" target="_blank" rel="noopener noreferrer" class="footer__link-item">Blog<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 Abhishek Chatterjee. Last built on 11/29/2026. Built with Docusaurus.</div></div></div></footer></div>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
-<title data-rh="true">Sharding | imdeepmind</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://imdeepmind.com/img/logo.png"><meta data-rh="true" name="twitter:image" content="https://imdeepmind.com/img/logo.png"><meta data-rh="true" property="og:url" content="https://imdeepmind.com/docs/databases/database-engineering/sharding/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Sharding | imdeepmind"><meta data-rh="true" name="description" content="Sharding is a database architecture pattern where data is horizontally partitioned across multiple databases or nodes, often referred to as shards. Each shard contains a subset of the total data, making the overall system more scalable and resilient. It is particularly useful for handling very large datasets and high-throughput applications."><meta data-rh="true" property="og:description" content="Sharding is a database architecture pattern where data is horizontally partitioned across multiple databases or nodes, often referred to as shards. Each shard contains a subset of the total data, making the overall system more scalable and resilient. It is particularly useful for handling very large datasets and high-throughput applications."><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://imdeepmind.com/docs/databases/database-engineering/sharding/"><link data-rh="true" rel="alternate" href="https://imdeepmind.com/docs/databases/database-engineering/sharding/" hreflang="en"><link data-rh="true" rel="alternate" href="https://imdeepmind.com/docs/databases/database-engineering/sharding/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sharding","item":"https://imdeepmind.com/docs/databases/database-engineering/sharding"}]}</script><link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="imdeepmind RSS Feed">
+<title data-rh="true">Sharding | imdeepmind</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://imdeepmind.com/img/logo.png"><meta data-rh="true" name="twitter:image" content="https://imdeepmind.com/img/logo.png"><meta data-rh="true" property="og:url" content="https://imdeepmind.com/docs/databases/database-engineering/sharding/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Sharding | imdeepmind"><meta data-rh="true" name="description" content="This note is complete, reviewed, and considered stable."><meta data-rh="true" property="og:description" content="This note is complete, reviewed, and considered stable."><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://imdeepmind.com/docs/databases/database-engineering/sharding/"><link data-rh="true" rel="alternate" href="https://imdeepmind.com/docs/databases/database-engineering/sharding/" hreflang="en"><link data-rh="true" rel="alternate" href="https://imdeepmind.com/docs/databases/database-engineering/sharding/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sharding","item":"https://imdeepmind.com/docs/databases/database-engineering/sharding"}]}</script><link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="imdeepmind RSS Feed">
 <link rel="alternate" type="application/atom+xml" href="/blog/atom.xml" title="imdeepmind Atom Feed">
 
 <link rel="preconnect" href="https://www.google-analytics.com">
@@ -16,63 +16,81 @@
 
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css" integrity="sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM" crossorigin="anonymous"><link rel="stylesheet" href="/assets/css/styles.b23a5360.css">
-<script src="/assets/js/runtime~main.6a61fcf1.js" defer="defer"></script>
-<script src="/assets/js/main.99a8508a.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.1f911663.js" defer="defer"></script>
+<script src="/assets/js/main.e35c5cb2.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
 <symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
 </defs></svg>
 <script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/"><div class="navbar__logo"><img src="/img/logo.png" alt="imdeepmind logo" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/img/logo.png" alt="imdeepmind logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">abhishek chatterjee</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/docs/intro/">Notes</a><a class="navbar__item navbar__link" href="/blog/">Blogs</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://rocketapi.net" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Rocket<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><a href="https://gallery.imdeepmind.com" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Gallery<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><a href="https://linkedin.com/in/imdeepmind" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">LinkedIn<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><a href="https://github.com/imdeepmind" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search searchBarContainer_NW3z" dir="ltr"><input placeholder="Search" aria-label="Search" class="navbar__search-input" value=""><div class="loadingRing_RJI3 searchBarLoadingRing_YnHq"><div></div><div></div><div></div><div></div></div></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/docs/intro/"><span class="linkLabel_WmDU">Introduction</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/programming/introduction/"><span class="categoryLinkLabel_W154">Programming</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/frameworks-libraries/introduction/"><span class="categoryLinkLabel_W154">Framework and Libraries</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/data-structure-and-algorithms/introduction/"><span class="categoryLinkLabel_W154">Data Structure and Algorithms</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/operating-systems/introduction/"><span class="categoryLinkLabel_W154">Operating Systems</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/networking/introduction/"><span class="categoryLinkLabel_W154">Networking</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/docs/databases/introduction/"><span class="categoryLinkLabel_W154">Databases</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/databases/introduction/"><span class="linkLabel_WmDU">Introduction to Databases</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/docs/databases/sql/introduction/"><span class="categoryLinkLabel_W154">SQL</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" tabindex="0" href="/docs/databases/database-engineering/introduction/"><span class="categoryLinkLabel_W154">Database Engineering</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/databases/database-engineering/introduction/"><span class="linkLabel_WmDU">Introduction</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/databases/database-engineering/pooling/"><span class="linkLabel_WmDU">Connection Pooling</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/databases/database-engineering/transactions/"><span class="linkLabel_WmDU">Transactions</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/databases/database-engineering/acid/"><span class="linkLabel_WmDU">ACID</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/databases/database-engineering/locks/"><span class="linkLabel_WmDU">Locks</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/databases/database-engineering/indexes/"><span class="linkLabel_WmDU">Indexes</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/databases/database-engineering/query-optimization/"><span class="linkLabel_WmDU">Query Optimization</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/databases/database-engineering/partitioning/"><span class="linkLabel_WmDU">Partitioning</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/docs/databases/database-engineering/sharding/"><span class="linkLabel_WmDU">Sharding</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/databases/database-engineering/replication/"><span class="linkLabel_WmDU">Replication</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/databases/database-engineering/cursor/"><span class="linkLabel_WmDU">Cursors</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/docs/databases/database-systems/introduction/"><span class="categoryLinkLabel_W154">Database Systems</span></a></div></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/containers/introduction/"><span class="categoryLinkLabel_W154">Containers</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/system-design/introduction/"><span class="categoryLinkLabel_W154">System Design</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/version-control/introduction/"><span class="categoryLinkLabel_W154">Version Control</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/cloud/aws/aurora/"><span class="categoryLinkLabel_W154">Cloud</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/design-patterns/introduction/"><span class="categoryLinkLabel_W154">Design Patterns</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/ml/introduction/"><span class="categoryLinkLabel_W154">Machine Learning</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/other/regex/"><span class="categoryLinkLabel_W154">Other</span></a></div></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Databases</span></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Database Engineering</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Sharding</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Sharding</h1></header>
-<p>Sharding is a database architecture pattern where data is horizontally partitioned across multiple databases or nodes, often referred to as <strong>shards</strong>. Each shard contains a subset of the total data, making the overall system more scalable and resilient. It is particularly useful for handling very large datasets and high-throughput applications.</p>
+<div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>Status</div><div class="admonitionContent_BuS1"><p>This note is complete, reviewed, and considered stable.</p></div></div>
+<p>Sharding is a database architecture pattern where data is horizontally partitioned across multiple databases or nodes, often referred to as <strong>shards</strong>. Each shard contains a subset of the total data, and collectively, all shards represent the complete dataset. Unlike traditional partitioning, where data is divided within a single database, sharding distributes data across multiple database instances or machines.</p>
+<p>Sharding is particularly useful for handling very large datasets and high-throughput applications that have outgrown the storage capacity or processing capabilities of a single database server. By distributing data and workloads across multiple nodes, applications can scale horizontally rather than relying entirely on more powerful hardware.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-sharding-is-needed">Why Sharding is Needed?<a href="#why-sharding-is-needed" class="hash-link" aria-label="Direct link to Why Sharding is Needed?" title="Direct link to Why Sharding is Needed?" translate="no">​</a></h2>
 <ol>
 <li class="">
 <p><strong>Scalability</strong>:</p>
 <ul>
-<li class="">Single database systems have limitations in terms of storage capacity and throughput. Sharding allows for horizontal scaling by distributing data across multiple nodes.</li>
+<li class="">Single database systems have limitations in terms of storage capacity, memory, CPU, and throughput. Sharding allows horizontal scaling by distributing data and workloads across multiple database nodes.</li>
+<li class="">Additional shards can be introduced as the application&#x27;s data volume and traffic increase, subject to the database&#x27;s rebalancing and scaling capabilities.</li>
 </ul>
 </li>
 <li class="">
 <p><strong>Performance</strong>:</p>
 <ul>
-<li class="">Queries can be processed in parallel on multiple shards, reducing response times for large datasets.</li>
+<li class="">Queries targeting specific shards can process smaller subsets of the overall dataset, reducing the amount of data each database node needs to handle.</li>
+<li class="">Queries involving multiple shards can potentially execute in parallel, although network communication and result-merging overhead may affect the overall performance.</li>
 </ul>
 </li>
 <li class="">
-<p><strong>High Availability</strong>:</p>
+<p><strong>Workload Distribution</strong>:</p>
 <ul>
-<li class="">In case of a failure on one shard, the others can continue to operate, improving overall system availability.</li>
+<li class="">Reads and writes can be distributed across multiple database nodes instead of placing the entire workload on a single server.</li>
+<li class="">Proper shard-key selection helps distribute workloads evenly and prevents individual shards from becoming performance bottlenecks.</li>
 </ul>
 </li>
 <li class="">
 <p><strong>Data Isolation</strong>:</p>
 <ul>
-<li class="">Data can be logically separated based on application needs, making it easier to manage and query specific subsets.</li>
+<li class="">Data can be logically separated based on application requirements, such as users, regions, or tenants.</li>
+<li class="">This can simplify data management and allow certain operations to target specific subsets of the overall dataset.</li>
 </ul>
 </li>
 </ol>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-sharding-works">How Sharding Works<a href="#how-sharding-works" class="hash-link" aria-label="Direct link to How Sharding Works" title="Direct link to How Sharding Works" translate="no">​</a></h2>
-<p>In sharding, data is distributed across shards based on a <strong>shard key</strong>. The shard key determines how the data is split and placed into shards.</p>
+<p>In sharding, data is distributed across multiple database nodes based on a <strong>shard key</strong>. The shard key determines how records are assigned to individual shards and plays an important role in query routing, data distribution, and workload balancing.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="steps-in-sharding">Steps in Sharding<a href="#steps-in-sharding" class="hash-link" aria-label="Direct link to Steps in Sharding" title="Direct link to Steps in Sharding" translate="no">​</a></h3>
 <ol>
 <li class="">
 <p><strong>Select Shard Key</strong>:</p>
 <ul>
-<li class="">A column or a combination of columns is chosen as the shard key. The key must provide even distribution of data across shards.</li>
+<li class="">A column or a combination of columns is chosen as the shard key. The shard key should provide reasonably even data distribution and align with the application&#x27;s query patterns.</li>
+<li class="">Common examples include <code>user_id</code>, <code>tenant_id</code>, <code>region</code>, or <code>order_id</code>.</li>
 </ul>
-<p>Example: <code>user_id</code>, <code>region</code>, or <code>order_id</code>.</p>
+<p>A good shard key should consider:</p>
+<ul>
+<li class=""><strong>Cardinality:</strong> The key should have enough distinct values to distribute records across multiple shards.</li>
+<li class=""><strong>Data Distribution:</strong> Values should be distributed relatively evenly to avoid some shards storing significantly more data than others.</li>
+<li class=""><strong>Query Patterns:</strong> Frequently executed queries should ideally include the shard key so that they can be routed to specific shards.</li>
+<li class=""><strong>Write Distribution:</strong> The key should avoid concentrating writes on a single shard.</li>
+<li class=""><strong>Stability:</strong> Frequently changing shard-key values can require moving records between shards, increasing operational complexity.</li>
+</ul>
 </li>
 <li class="">
 <p><strong>Distribute Data</strong>:</p>
 <ul>
-<li class="">Data is distributed across shards based on a mapping function. Common methods include range-based, hash-based, or directory-based sharding.</li>
+<li class="">Data is distributed across shards using a mapping function that determines where each record should be stored.</li>
+<li class="">Common methods include range-based, hash-based, and directory-based sharding.</li>
+<li class="">The distribution strategy affects how evenly data is distributed and how efficiently queries can locate records.</li>
 </ul>
 </li>
 <li class="">
 <p><strong>Query Routing</strong>:</p>
 <ul>
-<li class="">A query router is used to route queries to the correct shard(s) based on the shard key.</li>
+<li class="">A query router or routing layer determines which shard should receive a query based on the shard key.</li>
+<li class="">Queries containing the shard key can often be directed to a specific shard, avoiding unnecessary communication with other nodes.</li>
+<li class="">Queries without the shard key may need to be sent to multiple shards, after which their results are collected and merged.</li>
 </ul>
 </li>
 </ol>
@@ -80,7 +98,8 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="range-based-sharding">Range-Based Sharding<a href="#range-based-sharding" class="hash-link" aria-label="Direct link to Range-Based Sharding" title="Direct link to Range-Based Sharding" translate="no">​</a></h3>
 <ul>
 <li class="">Data is divided into shards based on value ranges of the shard key.</li>
-<li class="">Example: User data partitioned by age range or time range.</li>
+<li class="">Each shard is responsible for a specific range of values.</li>
+<li class="">Example: User data partitioned by <code>user_id</code> ranges.</li>
 </ul>
 <p>Example:</p>
 <ul>
@@ -90,79 +109,113 @@
 <p><strong>Pros</strong>:</p>
 <ul>
 <li class="">Easy to implement and understand.</li>
-<li class="">Good for queries targeting specific ranges.</li>
+<li class="">Good for queries targeting specific ranges because the database can identify which shard contains the requested data.</li>
+<li class="">Useful when application queries frequently retrieve records within a particular range.</li>
 </ul>
 <p><strong>Cons</strong>:</p>
 <ul>
-<li class="">Risk of uneven data distribution if data growth is not uniform (hotspots).</li>
+<li class="">Risk of uneven data distribution if data growth is not uniform.</li>
+<li class="">Can create hotspots when certain ranges receive significantly more traffic than others.</li>
+<li class="">Monotonically increasing keys, such as timestamps or auto-incrementing IDs, can concentrate new writes on the shard responsible for the latest range.</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="hash-based-sharding">Hash-Based Sharding<a href="#hash-based-sharding" class="hash-link" aria-label="Direct link to Hash-Based Sharding" title="Direct link to Hash-Based Sharding" translate="no">​</a></h3>
 <ul>
-<li class="">A hash function is applied to the shard key to determine the shard for each row of data.</li>
-<li class="">Example:<!-- -->
-<div class="language-python codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-python codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">shard_number </span><span class="token operator" style="color:#393A34">=</span><span class="token plain"> </span><span class="token builtin">hash</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain">user_id</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"> </span><span class="token operator" style="color:#393A34">%</span><span class="token plain"> total_shards</span><br></div></code></pre></div></div>
+<li class="">
+<p>A hash function is applied to the shard key to determine the shard for each row of data.</p>
+</li>
+<li class="">
+<p>The hash function distributes records across shards based on the resulting hash value.</p>
+</li>
+<li class="">
+<p>Example:</p>
+<div class="language-python codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-python codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">shard_number </span><span class="token operator" style="color:#393A34">=</span><span class="token plain"> stable_hash</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain">user_id</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"> </span><span class="token operator" style="color:#393A34">%</span><span class="token plain"> total_shards</span><br></div></code></pre></div></div>
 </li>
 </ul>
 <p><strong>Pros</strong>:</p>
 <ul>
-<li class="">Ensures even distribution of data across shards.</li>
-<li class="">Avoids data hotspots.</li>
+<li class="">Generally provides more even data distribution when the shard key has sufficient cardinality.</li>
+<li class="">Reduces the risk of hotspots caused by sequential or naturally ordered shard-key values.</li>
+<li class="">Does not depend on the original ordering of shard-key values.</li>
 </ul>
 <p><strong>Cons</strong>:</p>
 <ul>
-<li class="">Difficult to perform range queries.</li>
-<li class="">Adding or removing shards requires rehashing (data migration).</li>
+<li class="">Difficult to perform range queries because records with nearby shard-key values may be stored on different shards.</li>
+<li class="">Queries that do not include the shard key may require scanning multiple shards.</li>
+<li class="">Adding or removing shards can require significant data redistribution when using modulo-based hashing.</li>
+</ul>
+<p><strong>Consistent Hashing</strong>:</p>
+<ul>
+<li class="">Consistent hashing is a technique used to reduce the amount of data that needs to be redistributed when shards are added or removed.</li>
+<li class="">Instead of directly mapping hash values to a fixed number of shards, both shard keys and shards are mapped onto a logical hash space.</li>
+<li class="">When a shard is added or removed, only a portion of the existing keys need to be reassigned rather than redistributing the entire dataset.</li>
+<li class="">Some implementations use virtual shards or virtual nodes to improve load distribution and make rebalancing easier.</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="directory-based-sharding">Directory-Based Sharding<a href="#directory-based-sharding" class="hash-link" aria-label="Direct link to Directory-Based Sharding" title="Direct link to Directory-Based Sharding" translate="no">​</a></h3>
 <ul>
-<li class="">A lookup table is maintained to map shard keys to specific shards.</li>
+<li class="">A lookup table or directory is maintained to map shard keys to specific shards.</li>
+<li class="">Instead of calculating the shard directly from the key, the routing layer consults the directory to determine where the record is stored.</li>
 <li class="">Example:<!-- -->
 <ul>
 <li class="">Shard 1: Data for <code>region = &#x27;US&#x27;</code></li>
 <li class="">Shard 2: Data for <code>region = &#x27;EU&#x27;</code></li>
+<li class="">Shard 3: Data for <code>region = &#x27;APAC&#x27;</code></li>
 </ul>
 </li>
 </ul>
 <p><strong>Pros</strong>:</p>
 <ul>
-<li class="">Flexible and customizable.</li>
-<li class="">Good for specific use cases with pre-defined keys.</li>
+<li class="">Flexible and customizable because shard assignments can be changed without modifying the shard-key mapping function.</li>
+<li class="">Useful for applications that require predefined data placement, such as geographic or tenant-based separation.</li>
+<li class="">Supports more flexible distribution strategies than fixed range or hash mappings.</li>
 </ul>
 <p><strong>Cons</strong>:</p>
 <ul>
-<li class="">The lookup table can become a bottleneck.</li>
-<li class="">Maintenance overhead.</li>
+<li class="">The lookup table can become a bottleneck if it receives a large number of requests.</li>
+<li class="">The directory itself needs to be highly available and scalable because routing depends on it.</li>
+<li class="">Maintaining accurate mappings during data migration and rebalancing introduces additional complexity.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="advantages-of-sharding">Advantages of Sharding<a href="#advantages-of-sharding" class="hash-link" aria-label="Direct link to Advantages of Sharding" title="Direct link to Advantages of Sharding" translate="no">​</a></h2>
 <ol>
 <li class="">
 <p><strong>Horizontal Scalability</strong>:</p>
 <ul>
-<li class="">Sharding allows for the addition of new nodes to handle increased data volumes or throughput.</li>
+<li class="">Sharding allows the addition of new database nodes to handle increased data volumes and workloads.</li>
+<li class="">Instead of continuously upgrading a single database server, storage and processing capacity can be expanded across multiple machines.</li>
 </ul>
 </li>
 <li class="">
 <p><strong>Parallel Query Processing</strong>:</p>
 <ul>
-<li class="">Queries are processed in parallel across shards, reducing query execution time.</li>
+<li class="">Queries targeting multiple shards can potentially execute in parallel, allowing different database nodes to process their respective portions of the data.</li>
+<li class="">This can reduce execution time for certain workloads, although coordination and result-merging overhead can affect performance.</li>
 </ul>
 </li>
 <li class="">
-<p><strong>Fault Tolerance</strong>:</p>
+<p><strong>Workload Distribution</strong>:</p>
 <ul>
-<li class="">If one shard goes down, the other shards can continue to serve requests.</li>
+<li class="">Reads and writes can be distributed across multiple database nodes, reducing the load on individual servers.</li>
+<li class="">Proper shard-key selection helps prevent uneven workload distribution.</li>
 </ul>
 </li>
 <li class="">
 <p><strong>Data Locality</strong>:</p>
 <ul>
-<li class="">Shards can be located geographically close to the users they serve, reducing latency.</li>
+<li class="">Shards can be located geographically close to the users or applications they serve, reducing network latency for region-specific workloads.</li>
+<li class="">This is particularly useful for applications operating across multiple geographic regions, although cross-region queries and coordination can introduce additional latency.</li>
+</ul>
+</li>
+<li class="">
+<p><strong>Storage Capacity</strong>:</p>
+<ul>
+<li class="">The total storage capacity of a sharded database can grow by adding more database nodes.</li>
+<li class="">Each node only needs to store a subset of the overall dataset.</li>
 </ul>
 </li>
 <li class="">
 <p><strong>Cost Efficiency</strong>:</p>
 <ul>
-<li class="">Instead of scaling vertically (e.g., adding expensive hardware), horizontal scaling with commodity servers reduces cost.</li>
+<li class="">Sharding can allow applications to scale using multiple moderately sized machines instead of relying entirely on expensive high-capacity servers.</li>
+<li class="">However, additional infrastructure, networking, replication, and operational complexity can offset these savings.</li>
 </ul>
 </li>
 </ol>
@@ -171,62 +224,104 @@
 <li class="">
 <p><strong>Complexity</strong>:</p>
 <ul>
-<li class="">Sharding increases system complexity. Query routing, data distribution, and maintenance require additional effort.</li>
+<li class="">Sharding increases system complexity because data distribution, query routing, and database management need to account for multiple database nodes.</li>
+<li class="">Application logic and infrastructure may need to handle shard discovery, routing, and failure scenarios.</li>
 </ul>
 </li>
 <li class="">
 <p><strong>Data Rebalancing</strong>:</p>
 <ul>
-<li class="">Adding or removing shards involves redistributing data, which can be costly and time-consuming.</li>
+<li class="">Adding or removing shards may require redistributing existing data to maintain an even distribution.</li>
+<li class="">This process can be expensive and time-consuming, especially when dealing with large datasets.</li>
 </ul>
+<p><strong>Rebalancing</strong> involves redistributing data across existing shards to maintain balanced storage and workloads, while <strong>resharding</strong> involves changing the shard distribution or shard-key strategy, potentially requiring more substantial data movement.</p>
 </li>
 <li class="">
 <p><strong>Cross-Shard Queries</strong>:</p>
 <ul>
-<li class="">Queries that span multiple shards can be slow and require additional logic for merging results.</li>
+<li class="">Queries that span multiple shards can be slow because they may require communication with several database nodes.</li>
+<li class="">The results from individual shards need to be collected, merged, and potentially sorted by the query router.</li>
+<li class="">Queries without the shard key may require a scatter-gather operation, where the query is sent to multiple or all shards.</li>
 </ul>
 </li>
 <li class="">
 <p><strong>Consistency</strong>:</p>
 <ul>
-<li class="">Maintaining strong consistency across shards is difficult, especially in distributed systems.</li>
+<li class="">Maintaining consistency across multiple shards can be difficult, particularly when transactions involve records stored on different nodes.</li>
+<li class="">Distributed transactions require coordination between database nodes, introducing additional latency and complexity.</li>
+<li class="">Replication within individual shards can also introduce replication lag, depending on the replication architecture.</li>
 </ul>
 </li>
 <li class="">
 <p><strong>Operational Overhead</strong>:</p>
 <ul>
-<li class="">Monitoring, backup, and recovery of multiple shards is more complex than a single database.</li>
+<li class="">Monitoring, backup, recovery, deployment, and maintenance of multiple database nodes are more complex than managing a single database instance.</li>
+<li class="">Each shard needs appropriate resource monitoring and failure-handling mechanisms.</li>
+</ul>
+</li>
+<li class="">
+<p><strong>Hotspots and Data Skew</strong>:</p>
+<ul>
+<li class="">Uneven data distribution can cause certain shards to store more records or receive significantly more traffic than others.</li>
+<li class="">A shard receiving disproportionately high read or write traffic becomes a hotspot and can limit the performance of the entire system.</li>
+<li class="">Even hash-based sharding cannot completely prevent hotspots when some shard-key values receive significantly more traffic than others.</li>
+</ul>
+</li>
+<li class="">
+<p><strong>Application Complexity</strong>:</p>
+<ul>
+<li class="">Applications may need to understand shard-key mappings and route queries appropriately.</li>
+<li class="">Operations such as joins, aggregations, unique constraints, and transactions become more complicated when related records are stored on different shards.</li>
 </ul>
 </li>
 </ol>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="sharding-vs-partitioning">Sharding vs Partitioning<a href="#sharding-vs-partitioning" class="hash-link" aria-label="Direct link to Sharding vs Partitioning" title="Direct link to Sharding vs Partitioning" translate="no">​</a></h2>
-<table><thead><tr><th><strong>Aspect</strong></th><th><strong>Sharding</strong></th><th><strong>Partitioning</strong></th></tr></thead><tbody><tr><td><strong>Scope</strong></td><td>Data split across multiple databases/nodes.</td><td>Data split within a single database.</td></tr><tr><td><strong>Use Case</strong></td><td>Large-scale horizontal scaling.</td><td>Optimizing queries and maintenance.</td></tr><tr><td><strong>Query Routing</strong></td><td>Requires a query router.</td><td>Queries are handled by the database.</td></tr><tr><td><strong>Complexity</strong></td><td>Higher due to distributed nature.</td><td>Lower as it resides in one database.</td></tr></tbody></table>
+<table><thead><tr><th><strong>Aspect</strong></th><th><strong>Sharding</strong></th><th><strong>Partitioning</strong></th></tr></thead><tbody><tr><td><strong>Scope</strong></td><td>Data split across multiple databases/nodes.</td><td>Data split within a single database.</td></tr><tr><td><strong>Use Case</strong></td><td>Horizontal scaling across multiple nodes.</td><td>Query optimization and data management.</td></tr><tr><td><strong>Query Routing</strong></td><td>Requires routing to the appropriate shard or shards.</td><td>Typically handled internally by the database.</td></tr><tr><td><strong>Complexity</strong></td><td>Higher due to distributed architecture.</td><td>Generally lower because data is managed within one database.</td></tr><tr><td><strong>Infrastructure</strong></td><td>Requires multiple database nodes or instances.</td><td>Can operate within a single database instance.</td></tr></tbody></table>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="sharding-vs-replication">Sharding vs Replication<a href="#sharding-vs-replication" class="hash-link" aria-label="Direct link to Sharding vs Replication" title="Direct link to Sharding vs Replication" translate="no">​</a></h2>
-<table><thead><tr><th><strong>Aspect</strong></th><th><strong>Sharding</strong></th><th><strong>Replication</strong></th></tr></thead><tbody><tr><td><strong>Data Distribution</strong></td><td>Different data stored on each shard.</td><td>Same data replicated across nodes.</td></tr><tr><td><strong>Purpose</strong></td><td>Horizontal scaling for large datasets.</td><td>High availability and redundancy.</td></tr><tr><td><strong>Query Routing</strong></td><td>Queries routed to specific shards.</td><td>Queries served by any replica.</td></tr></tbody></table>
+<table><thead><tr><th><strong>Aspect</strong></th><th><strong>Sharding</strong></th><th><strong>Replication</strong></th></tr></thead><tbody><tr><td><strong>Data Distribution</strong></td><td>Different subsets of data stored on each shard.</td><td>Copies of the same data maintained across multiple nodes.</td></tr><tr><td><strong>Purpose</strong></td><td>Horizontal scalability for large datasets and workloads.</td><td>High availability, redundancy, and potentially read scalability.</td></tr><tr><td><strong>Query Routing</strong></td><td>Queries routed to the shard containing the required data.</td><td>Reads may be routed to replicas depending on the replication architecture.</td></tr><tr><td><strong>Data Availability</strong></td><td>Failure of a shard can make its data unavailable unless replication or failover is configured.</td><td>Replicas can provide access to copied data when another node fails.</td></tr><tr><td><strong>Consistency</strong></td><td>Cross-shard operations may require distributed coordination.</td><td>Replication lag can cause replicas to return stale data.</td></tr></tbody></table>
+<p><strong>Sharding and replication are often used together rather than as competing approaches.</strong></p>
+<p>For example, a database cluster can contain multiple shards, with each shard maintaining its own primary and replica nodes.</p>
+<ul>
+<li class="">Sharding distributes different subsets of the overall dataset across multiple shards.</li>
+<li class="">Replication maintains copies of the data within each shard.</li>
+<li class="">Sharding primarily helps with horizontal scalability.</li>
+<li class="">Replication primarily helps with availability, redundancy, and read scalability.</li>
+</ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="use-cases-of-sharding">Use Cases of Sharding<a href="#use-cases-of-sharding" class="hash-link" aria-label="Direct link to Use Cases of Sharding" title="Direct link to Use Cases of Sharding" translate="no">​</a></h2>
 <ol>
 <li class="">
 <p><strong>Large-Scale Applications</strong>:</p>
 <ul>
-<li class="">Social media platforms with millions of users (e.g., Twitter, Facebook).</li>
+<li class="">Social media platforms with millions of users can distribute user profiles, posts, and related data across multiple shards.</li>
+<li class="">Applications with large datasets and high request volumes can distribute their workloads across multiple database nodes.</li>
 </ul>
 </li>
 <li class="">
 <p><strong>Time-Series Data</strong>:</p>
 <ul>
-<li class="">IoT or log data where new data grows indefinitely.</li>
+<li class="">IoT applications, monitoring platforms, and logging systems generate large volumes of continuously growing data.</li>
+<li class="">Time-based partitioning may be sufficient when a single database can handle the workload, but sharding becomes useful when storage or throughput exceeds the capacity of an individual database node.</li>
 </ul>
 </li>
 <li class="">
 <p><strong>Geographic Distribution</strong>:</p>
 <ul>
-<li class="">Applications with users spread across different regions.</li>
+<li class="">Applications with users spread across multiple geographic regions can distribute data across region-specific database nodes.</li>
+<li class="">This can improve data locality and help satisfy regional data placement requirements.</li>
 </ul>
 </li>
 <li class="">
 <p><strong>High-Write Workloads</strong>:</p>
 <ul>
-<li class="">Applications with heavy insert/update operations (e.g., e-commerce platforms).</li>
+<li class="">Applications with heavy insert and update operations, such as e-commerce platforms, can distribute write workloads across multiple database nodes.</li>
+<li class="">Appropriate shard-key selection is important to avoid concentrating writes on a single shard.</li>
+</ul>
+</li>
+<li class="">
+<p><strong>Multi-Tenant Applications</strong>:</p>
+<ul>
+<li class="">SaaS applications can distribute tenant data across multiple shards based on <code>tenant_id</code>.</li>
+<li class="">This can help isolate workloads and distribute storage and traffic as the number of tenants grows.</li>
 </ul>
 </li>
 </ol>
@@ -235,22 +330,29 @@
 <li class="">
 <p><strong>MongoDB</strong>:</p>
 <ul>
-<li class="">Native support for sharding with automatic query routing.</li>
-<li class="">Sharding based on shard keys.</li>
+<li class="">Provides native support for sharding across multiple database nodes.</li>
+<li class="">Uses shard keys to determine how documents are distributed across shards.</li>
+<li class="">Provides a query router (<code>mongos</code>) that routes operations to the appropriate shards.</li>
+<li class="">Supports balancing mechanisms to redistribute data when the cluster changes.</li>
+<li class="">Each shard can use replica sets to provide redundancy and high availability.</li>
 </ul>
 </li>
 <li class="">
 <p><strong>MySQL</strong>:</p>
 <ul>
-<li class="">Requires external tools (e.g., Vitess) or custom logic for sharding.</li>
+<li class="">Does not provide the same built-in transparent sharding architecture as MongoDB.</li>
+<li class="">Sharding is commonly implemented through application-level routing or external infrastructure.</li>
+<li class="">Tools such as <strong>Vitess</strong> provide distributed MySQL infrastructure with sharding, query routing, and resharding capabilities.</li>
 </ul>
 </li>
 <li class="">
 <p><strong>PostgreSQL</strong>:</p>
 <ul>
-<li class="">Uses partitioning or external tools like Citus for sharding.</li>
+<li class="">Provides native table partitioning, which divides data within a PostgreSQL database instance but is not itself distributed sharding.</li>
+<li class="">Distributed sharding can be implemented using extensions and distributed database solutions such as <strong>Citus</strong>.</li>
+<li class="">Citus distributes PostgreSQL data across multiple nodes and provides distributed query execution and data placement based on distribution keys.</li>
 </ul>
 </li>
-</ol></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/imdeepmind/imdeepmind.github.io/blob/main/docs/databases/database-engineering/sharding.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"><span class="theme-last-updated">Last updated<!-- --> on <b><time datetime="2024-12-30T11:27:47.000Z" itemprop="dateModified">Dec 30, 2024</time></b> by <b>Abhishek Chatterjee</b></span></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/databases/database-engineering/partitioning/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Partitioning</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/databases/database-engineering/replication/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Replication</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#why-sharding-is-needed" class="table-of-contents__link toc-highlight">Why Sharding is Needed?</a></li><li><a href="#how-sharding-works" class="table-of-contents__link toc-highlight">How Sharding Works</a><ul><li><a href="#steps-in-sharding" class="table-of-contents__link toc-highlight">Steps in Sharding</a></li></ul></li><li><a href="#sharding-strategies" class="table-of-contents__link toc-highlight">Sharding Strategies</a><ul><li><a href="#range-based-sharding" class="table-of-contents__link toc-highlight">Range-Based Sharding</a></li><li><a href="#hash-based-sharding" class="table-of-contents__link toc-highlight">Hash-Based Sharding</a></li><li><a href="#directory-based-sharding" class="table-of-contents__link toc-highlight">Directory-Based Sharding</a></li></ul></li><li><a href="#advantages-of-sharding" class="table-of-contents__link toc-highlight">Advantages of Sharding</a></li><li><a href="#disadvantages-of-sharding" class="table-of-contents__link toc-highlight">Disadvantages of Sharding</a></li><li><a href="#sharding-vs-partitioning" class="table-of-contents__link toc-highlight">Sharding vs Partitioning</a></li><li><a href="#sharding-vs-replication" class="table-of-contents__link toc-highlight">Sharding vs Replication</a></li><li><a href="#use-cases-of-sharding" class="table-of-contents__link toc-highlight">Use Cases of Sharding</a></li><li><a href="#sharding-in-practice" class="table-of-contents__link toc-highlight">Sharding in Practice</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Docs</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/docs/intro/">Notes</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Community</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://profile.fyi/imdeepmind" target="_blank" rel="noopener noreferrer" class="footer__link-item">Profile.fyi<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/imdeepmind" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://linkedin.com/in/imdeepmind" target="_blank" rel="noopener noreferrer" class="footer__link-item">LinkedIn<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://blog.rocketapi.net" target="_blank" rel="noopener noreferrer" class="footer__link-item">Blog<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 Abhishek Chatterjee. Last built on 6/11/2026. Built with Docusaurus.</div></div></div></footer></div>
+</ol></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/imdeepmind/imdeepmind.github.io/blob/main/docs/databases/database-engineering/sharding.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"><span class="theme-last-updated">Last updated<!-- --> on <b><time datetime="2026-11-08T15:23:08.000Z" itemprop="dateModified">Nov 8, 2026</time></b> by <b>Abhishek Chatterjee</b></span></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/databases/database-engineering/partitioning/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Partitioning</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/databases/database-engineering/replication/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Replication</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#why-sharding-is-needed" class="table-of-contents__link toc-highlight">Why Sharding is Needed?</a></li><li><a href="#how-sharding-works" class="table-of-contents__link toc-highlight">How Sharding Works</a><ul><li><a href="#steps-in-sharding" class="table-of-contents__link toc-highlight">Steps in Sharding</a></li></ul></li><li><a href="#sharding-strategies" class="table-of-contents__link toc-highlight">Sharding Strategies</a><ul><li><a href="#range-based-sharding" class="table-of-contents__link toc-highlight">Range-Based Sharding</a></li><li><a href="#hash-based-sharding" class="table-of-contents__link toc-highlight">Hash-Based Sharding</a></li><li><a href="#directory-based-sharding" class="table-of-contents__link toc-highlight">Directory-Based Sharding</a></li></ul></li><li><a href="#advantages-of-sharding" class="table-of-contents__link toc-highlight">Advantages of Sharding</a></li><li><a href="#disadvantages-of-sharding" class="table-of-contents__link toc-highlight">Disadvantages of Sharding</a></li><li><a href="#sharding-vs-partitioning" class="table-of-contents__link toc-highlight">Sharding vs Partitioning</a></li><li><a href="#sharding-vs-replication" class="table-of-contents__link toc-highlight">Sharding vs Replication</a></li><li><a href="#use-cases-of-sharding" class="table-of-contents__link toc-highlight">Use Cases of Sharding</a></li><li><a href="#sharding-in-practice" class="table-of-contents__link toc-highlight">Sharding in Practice</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Docs</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/docs/intro/">Notes</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Community</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://profile.fyi/imdeepmind" target="_blank" rel="noopener noreferrer" class="footer__link-item">Profile.fyi<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/imdeepmind" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://linkedin.com/in/imdeepmind" target="_blank" rel="noopener noreferrer" class="footer__link-item">LinkedIn<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://blog.rocketapi.net" target="_blank" rel="noopener noreferrer" class="footer__link-item">Blog<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 Abhishek Chatterjee. Last built on 11/29/2026. Built with Docusaurus.</div></div></div></footer></div>
 </body>
 </html>
