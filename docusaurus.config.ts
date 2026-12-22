@@ -122,6 +122,7 @@ const config: Config = {
           label: "Notes",
         },
         { to: "blog", label: "Blogs", position: "left" },
+        { to: "projects", label: "Projects", position: "left" },
         {
           href: "https://gallery.imdeepmind.com",
           label: "Gallery",
