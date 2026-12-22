@@ -1833,7 +1833,7 @@ This result should be understood as a reported experimental achievement, not as 
 ### Comparison of RoPE Scaling Methods
 
 | Method | Main idea | Scaling behavior |
-|---|---|---|
+| --- | --- | --- |
 | Original RoPE | Position-dependent rotations | Fixed frequency schedule |
 | Position Interpolation | Compress positions into original range | Uniform interpolation |
 | NTK-aware | Modify frequency base | Frequency-dependent |
@@ -1919,7 +1919,7 @@ The diagram illustrates a RoPE-based architecture. In a model using learned or s
 ### A Practical Distinction Between the Different Representations
 
 | Concept | What it represents | Where it is used |
-|---|---|---|
+| --- | --- | --- |
 | Token ID | Identity of a token | Embedding lookup |
 | Token embedding | Learned representation of token identity | Input embedding layer |
 | Learned positional embedding | Trainable representation of absolute position | Added to token embeddings |
@@ -2016,7 +2016,7 @@ This equation expresses how the Query-Key dot product incorporates the relative 
 ## Glossary
 
 | Term | Definition |
-|---|---|
+| --- | --- |
 | Embedding | Dense numerical representation of a discrete object |
 | Vocabulary | Collection of tokens supported by a model |
 | One-hot encoding | Sparse vector representation with exactly one non-zero element |
