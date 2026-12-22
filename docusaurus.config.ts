@@ -123,11 +123,6 @@ const config: Config = {
         },
         { to: "blog", label: "Blogs", position: "left" },
         {
-          href: "https://rocketapi.net",
-          label: "Rocket",
-          position: "right",
-        },
-        {
           href: "https://gallery.imdeepmind.com",
           label: "Gallery",
           position: "right",
@@ -160,10 +155,6 @@ const config: Config = {
           title: "Community",
           items: [
             {
-              label: "Profile.fyi",
-              href: "https://profile.fyi/imdeepmind",
-            },
-            {
               label: "GitHub",
               href: "https://github.com/imdeepmind",
             },
@@ -178,7 +169,7 @@ const config: Config = {
           items: [
             {
               label: "Blog",
-              href: "https://blog.rocketapi.net",
+              href: "https://imdeepmind.com/blog/",
             },
           ],
         },
